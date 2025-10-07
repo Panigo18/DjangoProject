@@ -1,0 +1,69 @@
+
+{% extends 'base.html' %}
+
+{% block title %}SITE_ECOMMERCE{% endblock %}
+
+{% block content %}
+  <nav>
+    <div class="logo">Yvann.ECOM</div>
+    <ul>
+      <li><a href="/">Accueil</a></li>
+      <li><a href="/produits">Produits</a></li>
+      <li><a href="/panier">Panier</a></li>
+      <li><a href="/categories">Catégories</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section>
+    <form action="#" method="get" class="search-bar">
+      <input type="text" name="q" placeholder="Rechercher un produit, une catégorie…">
+      <button type="submit">Recherche</button>
+    </form>
+  </section>
+
+ <div class="row">
+    {% for produit in produits_objet %}
+      <div class="col-md-3">
+        <div class="card">
+          <img src="{{ produit.image }}" alt="{{ produit.titre_produit }}" class="card-top">
+          <div class="card-body">
+            <div class="card-title">{{ produit.titre_produit }}</div>
+            <div class="card-texte">{{ produit.prix }} FCFA</div>
+            <button class="btn btn-warning">Voir</button>
+            <button class="btn btn-success">Ajouter</button>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>Aucun produit disponible pour le moment.</p>
+    {% endfor %}
+  </div>
+ 
+
+<div class="pagination">
+  {% if produits_objet.has_previous %}
+    <a href="?page={{ produits_objet.previous_page_number }}">← Précédent</a>
+  {% endif %}
+
+  <span>{{ produits_objet.number }}  {{ produits_objet.paginator.num_pages }}</span>
+
+  {% if produits_objet.has_next %}
+    <a href="?page={{ produits_objet.next_page_number }}">Suivant →</a>
+  {% endif %}
+</div>
+
+
+
+
+  <div class="widgetheure">
+    Il est actuellement {{ Heure }}
+  </div>
+  <h2>Bienvenue sur Yvann Ecom !</h2>
+  <p>Découvrez nos t-shirts uniques et tendances.</p>
+{% endblock %}
+
+
+ 
+
+

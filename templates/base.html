@@ -1,0 +1,27 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'monblog/style.css' %}">
+</head>
+<body>
+   
+
+
+
+
+
+    <main>
+        {% block content %}
+         
+        {% endblock %}
+    </main>
+
+    <footer>
+        ©2025 Yvann Shop
+    </footer>
+</body>
+</html>
