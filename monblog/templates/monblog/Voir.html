@@ -1,0 +1,20 @@
+{%extends 'base.html'%}
+
+{% block title %}Détails du produit{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h2>Détails du produit</h2>
+  <div class="produit-detail">
+      <img src="{{ produit.image }}" alt="{{ produit.titre_produit }}" class="produit-image">
+      <div class="produit-info">
+          <h3 class="couleur-titre">{{ produit.titre_produit }}</h3>
+          <p>{{ produit.description_produit }}</p>
+          <strong>Prix : {{ produit.prix }} FCFA</strong>
+          <div>
+              <a href="#"><button class="btn btn-success">ACHETER</button></a>
+          </div>
+      </div>
+  </div>
+</div>
+{% endblock %}

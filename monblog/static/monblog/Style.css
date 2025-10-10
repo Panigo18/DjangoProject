@@ -190,5 +190,53 @@ button.btn {
   background: #43a047;
 }
 
+.pagination {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.pagination a {
+  background-color: #222;
+  color: white;
+  padding: 8px 15px;
+  margin: 0 5px;
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+.pagination a:hover {
+  background-color: #555;
+}
+
+.pagination span {
+  color: #333;
+  font-weight: bold;
+}
+
+.produit-detail {
+    display: flex;           /* active le mode flex */
+    align-items: flex-start; /* aligne en haut */
+    gap: 20px;               /* espace entre image et infos */
+    margin-top: 20px;
+}
+
+.produit-image {
+    width: 500px;    /* tu peux ajuster la taille de l'image */
+    
+    object-fit: cover;
+    border-radius: 8px; /* arrondir les coins si tu veux */
+}
+
+.produit-info {
+    display: flex;
+    flex-direction: column; /* empile les éléments verticalement */
+    justify-content: flex-start;
+}
+.couleur-titre{
+  font-style: italic;
+  font-size: 40px;
+  
+}
+
 
 

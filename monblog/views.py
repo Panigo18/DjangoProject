@@ -21,3 +21,11 @@ def home(request):
         "produits_objet":produits_objet 
          } )
 
+def voir(request, myid):
+ produits_objet = Produits.objects.get(id=myid)
+ return  render( request, "monblog/Voir.html",{
+    "produit":produits_objet
+     } )
+
+
+   
